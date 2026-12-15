@@ -42,14 +42,28 @@ public class RecProgramma {
         return mese;
     }
 
-    public void setGiorno(int g) {
-        if (g >= 1 && g <= 31) {
-            giorno = g;
-            System.out.println("Ok, hai scelto il giorno: " + g);
-        } else {
-            System.out.println("[ERRORE] Seleziona un giorno valido (da 1 a 31)");
-        }
-    }
+	public void setGiorno(int g) {
+		int maxGiorni = 31;
+
+		//Aprile (4), Giugno (6), Settembre (9), Novembre (11)
+		if (mese == 4 || mese == 6 || mese == 9 || mese == 11) {
+			maxGiorni = 30;
+		} else if (mese == 2) {
+			//Febbraio
+			if (anno == 2028) {
+				maxGiorni = 29;
+			} else {
+				maxGiorni = 28;
+			}
+		}
+
+		if (g >= 1 && g <= maxGiorni) {
+			giorno = g;
+			System.out.println("Ok, hai scelto il giorno: " + g);
+		} else {
+			System.out.println("[ERRORE] Seleziona un giorno valido per questo mese (da 1 a " + maxGiorni + ")");
+		}
+	}
 
     public int getGiorno() {
         return giorno;
@@ -92,11 +106,5 @@ public class RecProgramma {
 
     public int getDurataRegistrazione() {
         return durataRegistrazione;
-    }
-    
-    public void stampaDettagli() {
-        System.out.println("--- RIEPILOGO REGISTRAZIONE ---");
-        System.out.println("Canale: " + canale + " | Data: " + giorno + "/" + mese + "/" + anno);
-        System.out.println("Inizio: " + ora + ":" + minuto + " | Durata: " + durataRegistrazione + " minuti");
     }
 }

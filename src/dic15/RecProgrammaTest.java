@@ -46,7 +46,11 @@ public class RecProgrammaTest {
 	            rec.setDurataRegistrazione(scanner.nextInt());
 	        } while (rec.getDurataRegistrazione() == 0);
 
-	        rec.stampaDettagli();
+	        System.out.println("--- RIEPILOGO REGISTRAZIONE ---");
+	        System.out.println("Canale: " + rec.getCanale() + " | Data: " + rec.getGiorno() + "/" + rec.getMese() + "/" + rec.getAnno());
+	        System.out.println("Inizio: " + rec.getOra() + ":" + rec.getMinuto() + " | Durata: " + rec.getDurataRegistrazione() + " minuti");
+	        
 	        scanner.close();
+	        System.exit(0);
 	    }
 	}
