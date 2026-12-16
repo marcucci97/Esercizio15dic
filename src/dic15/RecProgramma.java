@@ -35,7 +35,7 @@ public class RecProgramma {
             return;
         }
         
-        if (anno == 2026 && me != 12) {
+        if (getAnno() == 2026 && me != 12) {
         	System.out.println("[ERRORE] Seleziona il mese valido per il 2026, il 12. (Dicembre)");
         } else {
         	mese = me;
@@ -51,11 +51,11 @@ public class RecProgramma {
 		int maxGiorni = 31;
 
 		//Aprile (4), Giugno (6), Settembre (9), Novembre (11)
-		if (mese == 4 || mese == 6 || mese == 9 || mese == 11) {
+		if (getMese() == 4 || getMese() == 6 || getMese() == 9 || getMese() == 11) {
 			maxGiorni = 30;
-		} else if (mese == 2) {
+		} else if (getMese() == 2) {
 			//Febbraio
-			if (anno == 2028) {
+			if (getAnno() == 2028) {
 				maxGiorni = 29;
 			} else {
 				maxGiorni = 28;
