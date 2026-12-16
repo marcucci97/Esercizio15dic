@@ -8,7 +8,7 @@ public class RecProgramma {
             canale = c;
             System.out.println("Ok, hai scelto il canale: " + c);
         } else {
-            System.out.println("[ERRORE] Seleziona un canale valido nel tuo territorio[RM] (da 1 a 160)");
+            System.out.println("[ERRORE] Seleziona un canale valido nel tuo territorio[RM] (MIN 1, MAX 160)");
         }
     }
 
@@ -21,7 +21,7 @@ public class RecProgramma {
             anno = a;
             System.out.println("Hai selezionato l'anno: " + a);
         } else {
-            System.out.println("[ERRORE] Selezionare una finestra temporale valida (dal 12/2026 al 12/2028)");
+            System.out.println("[ERRORE] Selezionare una finestra temporale valida (MIN 2026, MAX 2028)");
         }
     }
 
@@ -30,11 +30,16 @@ public class RecProgramma {
     }
 
     public void setMese(int me) {
-        if (me >= 1 && me <= 12) {
-            mese = me;
-            System.out.println("Hai selezionato il mese: " + me);
+        if (me < 1 || me > 12) {
+            System.out.println("[ERRORE] Seleziona un mese valido (MIN 1, MAX 12)");
+            return;
+        }
+        
+        if (anno == 2026 && me != 12) {
+        	System.out.println("[ERRORE] Seleziona il mese valido per il 2026, il 12. (Dicembre)");
         } else {
-            System.out.println("[ERRORE] Seleziona un mese valido (da 1 a 12)");
+        	mese = me;
+            System.out.println("Hai selezionato il mese: " + me);
         }
     }
 
@@ -96,11 +101,11 @@ public class RecProgramma {
     }
 
     public void setDurataRegistrazione(int durata) {
-        if (durata > 0) {
-            durataRegistrazione = durata;
-            System.out.println("Durata impostata a: " + durata + " minuti");
+        if (durata <= 0 || durata > 600) {
+            System.out.println("[ERRORE] Selezionare una durata valida (MIN 1, MAX 600)");
         } else {
-            System.out.println("[ERRORE] La durata deve essere maggiore di 0 minuti");
+        	durataRegistrazione = durata;
+            System.out.println("Durata impostata a: " + durata + " minuti");
         }
     }
 
